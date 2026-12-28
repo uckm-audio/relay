@@ -1,0 +1,232 @@
+UCKM Relay 0.2.9   /   Windows Preview
+Windows 10 22H2・Windows 11  /  x64                  English below
+
+■ 最初の1分
+
+セットアップ版は Setup.exe を開き、インストール後にスタートメニューから
+「UCKM Relay」を起動します。管理者権限は不要です。ZIP版は展開して
+Relay.exe を起動します。両方の版で同じライブラリを使います。
+このプレビューにはコード署名がありません。配布元と SHA-256 を確認し、
+Windows のセキュリティ設定を無効にしないでください。
+
+最初の画面で「スターターキットを試す」を押すと、24音をPC内で作成します。
+「03 Asphalt Kick.wav」をクリックし、S を押してから一番上の候補を
+選びます。A で基準音と候補を交互に試聴できます。もう一度 S で戻ります。
+
+「02 Amber Keys.wav」を選び、右下で BPM を 124、キーを C min に設定します。
+元は 94 BPM / A min です。B で原音と切り替え、L で繰り返します。
+上段の BPM とキーは一覧の絞り込み用です。右下が試聴用です。
+BPM は空欄で解除できます。音程の変換は音全体の移調です。コードの構成音を
+個別に弾き直す機能はありません。
+
+■ ランダム試聴
+
+R またはシャッフルボタンで、今の一覧からランダムに1音を試聴します。
+フォルダ、タグ、プロジェクト、似た音の候補、BPMなどの絞り込みも使えます。
+一覧が変わらない間は、一巡するまで同じ音が重ならないように選びます。
+Shift+R は絞り込みを解除し、ライブラリ全体から選びます。
+シャッフル横の矢印で、お気に入りや「未試聴」などに範囲を切り替えられます。
+フォルダを右クリックし「このフォルダと配下からランダム試聴」を選ぶと、
+その下のフォルダも対象になります。切り替え後は R で次の音へ進めます。
+未試聴は、Relayでの試聴履歴がない音が対象です。聴いた音が一覧に残っていても
+R では除外し、一覧を更新すると表示からも外れます。
+
+■ 表示幅の調整
+
+左サイドバーの右端をドラッグすると、フォルダやプロジェクトの表示幅を変えられます。
+一覧では見出しの境目をドラッグします。長いファイル名を見るには「ファイル名」と
+次の列の境目を右へ動かしてください。波形は左の境目で幅を調整できます。
+幅は自動で保存されます。通常表示とミニ表示の列幅は別々に記憶します。
+ドラッグ中に Esc を押すと変更を取り消せます。
+サイドバーの右端をダブルクリックするとサイドバーが標準幅に戻ります。
+見出しの境目をダブルクリックすると、今の表示の列幅がすべて標準に戻ります。
+
+■ スキン
+
+右上の設定 →「スキン」で8種類の配色から選べます。Ctrl+Shift+T でも開けます。
+見本にマウスを重ねるか矢印キーで移動すると、試聴を続けながら配色を試せます。
+クリックまたは Enter で決定し、Esc で変更を取り消します。選んだ配色は次回も
+使われます。元の配色に戻すには Relay Classic を選びます。
+
+■ ライブラリ
+
+フォルダをドロップするか Ctrl+O で追加します。WAV、W64、AIFF、FLAC、
+MP3 に対応します。M4A、AAC、CAF、ALAC はWindows版では対象外です。
+追加後はバックグラウンドで解析します。ファイルの追加や移動後は F5 で
+再スキャンします。解析値は推定です。拍や調性が不明な素材は空欄になります。
+I でスコアを確認し、BPM、キー、種類、メモを編集できます。変更は
+ライブラリに保存します。元の音声ファイルは書き換えません。
+
+行を右クリックすると、プロジェクトやタグに追加できます。サイドバーの
+プロジェクトを右クリックすると、試聴設定を記憶し、素材をまとめてコピー
+できます。設定を保存済みのプロジェクトを開くと試聴設定を呼び出します。
+Liveに追従中はLiveの値が優先されます。
+
+■ 似た音
+
+S で選んだ音を基準に、最大200件を表示します。総合・音色・アタック・
+余韻・リズムで順位を切り替え、タグやフォルダなどで絞り込めます。
+「近さ」は比較用の値です。候補で Shift+S を押すと基準を入れ替えます。
+右端の折り返し矢印で前の基準に戻ります。外部ファイルを「似た音」に
+ドロップするか Ctrl+Shift+F で選ぶと、登録せずに比較できます。
+
+■ Ableton Live 11 / 12
+
+1. 上部の Live →「連携スクリプトを設定」で、Liveが実際に使っている
+   User Library を指定します。Remote Scripts\UCKM_Relay が作られます。
+   ZIP版では UCKM_Relay フォルダを手動で Remote Scripts 内に置くことも
+   できます。既存の別バージョンがある場合は、先にバックアップしてください。
+2. Liveを再起動し、環境設定のコントロールサーフェスに UCKM Relay を
+   追加します。入力・出力は「なし」にします。キーも送るには、Live側で
+   スケールを有効にしてください。
+3. Relayの Live →「テンポとスケールに追従」を有効にします。緑の点が
+   接続・追従中の目印です。手動で目標を変更したら、必要に応じて再度
+   有効にします。「ループをLiveの再生位置に合わせる」は繰り返しも有効に
+   します。対応するループを、再生中の曲の位置に合わせて試聴できます。
+
+通信は同じPCの UDP 127.0.0.1 ポート47823で、Liveから一方向です。
+音声をLiveへ送る機能はありません。素材を使うには行をドラッグするか、
+変換後のWAVを保存してLiveに読み込んでください。連携の解除はLiveで
+コントロールサーフェスを「なし」に戻し、Live終了後に追加した
+UCKM_Relay フォルダを取り除きます。
+
+■ よく使う操作
+
+クリック / ↑ ↓    選択して試聴       Space      一時停止・再開
+Enter              先頭から再生       Esc        停止 / 類似検索を終了
+→                  選択中の音を先頭から再試聴
+← / Shift+→        5%戻る / 5%進む      R          ランダム試聴
+F                  お気に入り         T          タップで目標BPMを設定
+M                  選択音に合わせる   0          一時的な解釈をリセット
+Y / K              別のBPM / キー候補があるときに切り替え
+Ctrl+F             検索               Ctrl+1     最前面のミニ表示 / 通常表示
+Ctrl+Shift+T       スキンを選択
+Ctrl+N / Ctrl+T    プロジェクト / タグを作成
+Ctrl+C             原音のファイルをコピー
+Ctrl+Shift+C       試聴設定のWAVを作成し、ファイルとしてコピー
+Ctrl+E             試聴設定で48 kHzのステレオWAVを書き出し
+F1                 このガイドを開く
+
+→ はLiveのテンポとキーを保ち、Liveの再生位置にかかわらず先頭から再生します。
+検索欄の編集中はカーソルを移動します。Enter で一覧の操作に戻ります。
+ミニ表示では左上の「R」ロゴを押すとライブラリを切り替えられます。
+
+■ 旧版からの更新とバックアップ
+
+Relayを終了し、同じWindowsユーザーで新しいセットアップを実行します。
+旧版のアンインストールは不要です。ZIP版は新しいフォルダに展開できます。
+どちらも %LOCALAPPDATA%\UCKM\Relay の Library.sqlite3 と Preferences.ini
+を使います。0.2.4〜0.2.8から0.2.9への更新で全件の再解析は必要ありません。
+音声ファイルは元の場所に残します。「再解析」は意図的に測り直すときに使います。
+
+設定 →「ライブラリをバックアップ…」で保存先のフォルダを選びます。
+完了のお知らせが出るまでRelayを終了しないでください。日付入りの .sqlite3 に
+解析結果・波形・メモ・お気に入り・タグ・プロジェクトが入ります。
+元の音声とアプリ設定は別途保存します。旧版では、Relayの終了後に
+%LOCALAPPDATA%\UCKM\Relay フォルダを丸ごと別の場所にコピーできます。
+データ形式が変わる場合は、初回起動時に旧形式のデータベースを自動保存し、
+控えを作れない場合は移行を中止します。通常の更新では自動保存しません。
+
+復元前にRelayを終了し、現在のデータフォルダ全体を別の場所へコピーします。
+元の Library.sqlite3 と末尾が -wal、-shm、-journal の関連ファイルがあれば
+まとめて別の場所へ移動し、信頼できる控えのコピーを Library.sqlite3 として
+元の場所に置きます。控えと古い関連ファイルを混ぜないでください。
+バックアップ後の変更は戻りません。元の音声は同じ場所に必要です。
+
+■ 音が出ない場合とデータの保存先
+
+Windowsの既定の出力を共有モードのWASAPIで使います。オーディオ機器を
+切り替えたときは右上の設定 →「既定の出力に再接続」を押してください。
+DAWやドライバーがデバイスを占有中の場合は、共有可能な出力を選びます。
+「試聴パフォーマンス」の値は出力予定時刻までの推定です。スピーカー、
+Bluetoothなど機器側の遅れは含みません。
+
+設定 →「ライブラリの場所を開く」で %LOCALAPPDATA%\UCKM\Relay を
+開けます。バックアップはRelayを終了してからフォルダごと行います。
+Exports にはコピー用のWAVが残ります。DAWが参照しているファイルを
+削除しないようご注意ください。セットアップ版はWindowsの設定 → アプリで
+アンインストールできます。ライブラリ、音源、Liveスクリプトは残ります。
+
+
+UCKM Relay 0.2.9   /   Windows Preview
+
+Run Setup.exe as your regular user and launch UCKM Relay from Start, or extract
+the ZIP and launch Relay.exe. Both versions share the same local library.
+This preview is unsigned. Verify the source and SHA-256. Keep Windows security on.
+
+Press R or the shuffle button to audition a random sound from the current
+results, including filters, folders, projects, tags and similar sounds.
+With an unchanged list, shuffle goes through the sounds before repeating.
+Shift+R clears filters and picks from the entire library. Use the arrow by
+shuffle to switch to Favorites or Unplayed, or right-click a folder to
+include its subfolders. Press R again to keep exploring that selection.
+Unplayed uses Relay's playback history. A sound you just heard stays visible
+until the next refresh, but is skipped when you press R again.
+
+Drag the right edge of the sidebar to make room for folder and project names.
+Drag a divider in the header to resize columns. For long filenames, drag the
+divider after the name to the right. Resize the waveform from its left edge.
+Relay remembers the column widths separately for the main and mini windows.
+Press Esc during a drag to cancel.
+Double-click the sidebar edge to reset its width. Double-click any header
+divider to reset all column widths in the current view.
+
+Open Settings → Skin (Ctrl+Shift+T) to choose from eight color schemes.
+Hover over a thumbnail or use the arrow keys to preview while listening.
+Click or press Enter to save your choice. Esc restores the previous skin.
+Select Relay Classic to return to the default.
+
+Try the starter kit to generate 24 sounds locally. Select 03 Asphalt Kick.wav,
+press S, click the top result and press A to alternate between the two sounds.
+Shift+S pins a new reference. The bent arrow restores the previous reference.
+Ctrl+Shift+F compares an external file without adding it. Press S to return.
+Overall, Timbre, Attack, Tail and Rhythm rerank up to 200 matches.
+
+Try 02 Amber Keys.wav at 124 BPM in C minor. It starts at 94 BPM in A minor.
+Set the preview target at the bottom right. The top row filters the list.
+Clear the BPM field to remove that target. Transposition shifts the entire sound.
+B toggles original playback. L toggles repeat. M matches the selected sample.
+T taps a tempo. Y and K try alternate estimates when available. 0 resets them.
+
+Drop a folder or press Ctrl+O. WAV, W64, AIFF, FLAC and MP3 are supported.
+Press F5 to rescan after adding or moving files. Analysis runs locally. Estimates
+can be missing or wrong. Press I to inspect or correct them and edit notes.
+Right-click a sample for projects and tags. Right-click a project to remember
+preview settings or collect its originals into a separate folder.
+
+Click or use Up and Down to audition. Space pauses or resumes. Enter restarts.
+Right replays from the start, including when following Live. Left seeks 5%
+back. Shift+Right seeks 5% forward. Escape stops playback. R chooses a random file. F toggles a favorite.
+Use Ctrl+F to search and Enter to leave the search field. Ctrl+1 toggles the
+floating mini view. Click the R logo for the library menu. Ctrl+N creates a project.
+Ctrl+T creates a tag. Drag a row or use Ctrl+C to copy its original file.
+Ctrl+E exports a matched 48 kHz stereo WAV. Ctrl+Shift+C makes a WAV and
+copies its file to the clipboard. F1 opens this guide.
+
+For Ableton Live 11 or 12, choose Live > Install Live script and select your
+active User Library. Or copy UCKM_Relay from the ZIP into Remote Scripts there.
+Restart Live. Select UCKM Relay as a control surface with both ports set to None.
+Enable Scale in Live and Follow tempo and scale in Relay. A green dot indicates
+active following. Re-enable following after manual target changes. Join Live
+position on repeat also enables repeat for compatible loops. The one-way
+connection uses localhost UDP port 47823. Audio stays in Relay. To remove the
+bridge, deselect the control surface and close Live before removing the added
+UCKM_Relay script folder.
+
+Relay uses the Windows default output in shared WASAPI mode. After a device
+change use Settings > Reconnect default output. If another app has exclusive
+access, choose a shared device. Preview performance gives a scheduling estimate
+and excludes downstream hardware and wireless latency.
+
+Quit Relay and run the new setup under the same Windows account. No need to
+uninstall. The ZIP and setup editions share Library.sqlite3 and Preferences.ini.
+Settings → Back up library… saves a verified, dated SQLite snapshot. Wait
+for confirmation before quitting. Audio files and preferences are separate.
+A format upgrade first saves an automatic snapshot. Same-format updates do
+not. To restore, quit Relay, copy the entire data folder elsewhere, move the
+current Library.sqlite3 and associated -wal, -shm and -journal files aside
+together, and put a copy of a trusted snapshot in its place as Library.sqlite3.
+
+Quit Relay before backing up %LOCALAPPDATA%\UCKM\Relay. Exports holds WAV
+copies that a DAW may still use. Removing the app in Windows Settings leaves
+your audio, library, preferences and any installed Live script in place.

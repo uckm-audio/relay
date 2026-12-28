@@ -1,0 +1,648 @@
+UCKM RELAY 0.2.9    /    macOS 12+    /    Apple Silicon & Intel
+日本語のあとに English guide があります。
+
+
+01    インストールと最初の試聴
+
+DMGを開き、Relay.app を「アプリケーション」にドラッグします。
+ZIP版では展開したフォルダから Relay.app をコピーしてください。
+機能は同じです。追加の音源、アカウント、常駐サーバーは必要ありません。
+
+このプレビュー版はアドホック署名です。AppleのDeveloper ID署名・公証は未取得です。
+入手先とファイルの整合性を確認してください。信頼できるコピーが初回起動時に
+ブロックされた場合は「システム設定 → プライバシーとセキュリティ」に表示される
+Relayの「このまま開く」を使えます。Mac全体の保護を無効にする必要はありません。
+
+旧版から更新するときは、アプリを入れ替える前にRelayを終了してください。
+初回起動時、データベースの形式が変わる場合は「Relay - schema 旧形式番号 - 数字.sqlite3」を
+自動保存してから更新します。控えを作れない場合は更新せず停止します。
+旧版に戻す場合は、06の復元手順で旧形式の控えを使います。更新後の変更は含まれません。
+
+1. モニター音量を下げ、Relayを起動します。右上の設定でオーディオ出力と言語を選べます。
+2. 「スターターキットを試す」で24音をMac内に生成します。すでに登録した素材が
+   ある場合は「ライブラリ → スターターキットを開く」を選びます。
+3. 02 Amber Keys.wav のファイル名を押します。原音は94 BPM、Aマイナーです。
+4. 右下のBPM欄で124、キー欄で C → C min を選びます。どちらの表示も点灯すると、
+   約1.32倍の速さで、音程は3半音上がります。L で繰り返せます。
+5. ⌘E で試聴設定を反映した新しいWAVを保存できます。元のファイルは変わりません。
+6. 03 Asphalt Kick.wav を選び S を押します。先頭の 14 Hollow Kick.wav をクリックして、
+   A キーを何度か押すと2音を交互に試聴できます。もう一度 S で一覧に戻ります。
+
+
+↑ ↓ で音を選び、→ を押すと同じ音を先頭からもう一度試聴できます。Liveの
+テンポとキーを保ちながら、次の拍や小節を待たずに再生します。
+← で5%戻り、⇧→ で5%進みます。検索欄の編集中は文字カーソルを移動します。
+
+R またはシャッフルボタンで、今の一覧からランダムに1音を試聴します。
+フォルダ、タグ、プロジェクト、似た音の候補、BPMなどの絞り込みも使えます。
+一覧が変わらない間は、一巡するまで同じ音が重ならないように選びます。
+Shift+R は絞り込みを解除し、ライブラリ全体から選びます。
+シャッフル横の矢印で、お気に入りや「未試聴」などに範囲を切り替えられます。
+フォルダを右クリックし「このフォルダと配下からランダム試聴」を選ぶと、
+その下のフォルダも対象になります。切り替え後は R で次の音へ進めます。
+未試聴は、Relayでの試聴履歴がない音が対象です。聴いた音が一覧に残っていても
+R では除外し、一覧を更新すると表示からも外れます。
+
+左サイドバーの右端をドラッグすると、フォルダやプロジェクトの表示幅を変えられます。
+一覧では見出しの境目をドラッグします。長いファイル名を見るには「ファイル名」と
+次の列の境目を右へ動かしてください。波形は左の境目で幅を調整できます。
+幅は自動で保存されます。通常表示とミニ表示の列幅は別々に記憶します。
+サイドバーの右端をダブルクリックするとサイドバーが標準幅に戻ります。
+見出しの境目をダブルクリックすると、今の表示の列幅がすべて標準に戻ります。
+
+右上の設定 →「スキン」で8種類の配色から選べます。⇧⌘T でも開けます。
+見本にマウスを重ねるか矢印キーで移動すると、試聴を続けながら配色を試せます。
+クリックまたは Return で決定し、Esc で変更を取り消します。選んだ配色は次回も
+使われます。元の配色に戻すには Relay Classic を選びます。
+
+
+02    ライブラリ
+
+「フォルダを追加」または ⌘O でフォルダや音声ファイルを選びます。Finderから
+ウインドウにドロップしても登録できます。解析中に追加したフォルダは順に処理します。
+ファイル名が一覧に出た時点で試聴できます。取り込み中に選んだ音を優先して解析します。
+結果が届くと波形、BPM、キー、タイプ、サウンドが更新され、試聴中の補正にも反映されます。
+
+対応する拡張子は WAV、WAVE、W64、AIF、AIFF、AIFC、FLAC、MP3、M4A、AAC、
+ALAC、CAF です。圧縮形式の対応範囲はmacOSのデコーダーに依存します。
+マルチチャンネルは先頭2チャンネル、モノは左右同じ音で試聴します。
+隠し項目とフォルダ内のシンボリックリンクは自動登録しません。
+
+上部の検索はファイルパス、サウンド、メモ、タグ、プロジェクト名が対象です。
+空白区切りで複数の語を絞り込めます。英字の大文字・小文字、全角・半角を吸収します。
+検索中のReturnまたは↓で先頭の結果を試聴します。Escで検索語を消します。
+見出しを押すと並び順が変わります。右上の設定でファイル名の下にフォルダも表示できます。
+
+上部のBPM・キーは元の音を探す条件です。下部のBPM・キーは試聴時の目標です。
+上部のキーで「同じ音階・構成音」を選ぶと、目標と構成音が共通の調と、
+その音階に入る単音が見つかります。≈ はこの検索を表します。
+目標を変えた後は、新しい音階で絞り込むためにもう一度選択してください。
+似た音を探す
+
+音を選んで S または「似た音」を押すと、上に基準音 A が固定されます。
+最初はライブラリ全体から、解析済みの候補を近い順に最大200件表示します。
+名前に共通点がなくても探せます。無音、利用不可の音、基準音そのものは除きます。
+
+・候補をクリックすると B が鳴ります。A キーで基準音と直前の候補を交互に聴けます。
+  画面の A と B はそれぞれの音の再生ボタンです。キーボードの B は原音切り替えです。
+・「総合」は音色、音量の変化、長さ、アクセントを組み合わせます。ほかに、
+  「音色」は倍音と帯域のバランス、「アタック」は冒頭約120ミリ秒の変化、
+  「余韻」は伸びと減衰、「リズム」は速度が違っても共通するアクセントを優先します。
+  ミニ表示では基準音の横のメニューから選べます。
+・「近さ」は選んだ基準での比較値です。100に近いほど特徴が似ています。
+  正解の確率ではありません。候補にポインタを置くと5項目の点数を確認できます。
+・左のフォルダ、プロジェクト、タグ、お気に入りを選ぶと範囲を絞れます。
+  検索語、Loops、One-shots、BPM、キーでも絞れます。「すべてのサンプル」で範囲を戻せます。
+・選んだ候補からさらに探すには ⇧S または「基準にする」。曲がった矢印で前の
+  基準音に戻れます。S または「戻る」で最初の検索条件と一覧位置に戻ります。
+・登録前のファイルは「似た音」に1つドロップするか、⇧⌘F で選びます。
+  解析はMac内で行い、ライブラリや試聴履歴には登録しません。お気に入りや手動補正は
+  ライブラリに追加した音で利用できます。
+
+登録済みのフォルダは起動時に再確認します。設定でオフにできます。一覧右下の
+回転矢印で全フォルダを再スキャン、処理中は停止ボタンで中断できます。
+外付けドライブを外した場合は「利用不可」に残ります。同じ場所に再接続して再スキャン
+すると再び使えます。エラーは設定の「最後のスキャンの問題」でも確認できます。
+ドライブ名や保管場所が変わったときは、一度再スキャンした後、警告の付いた元の登録を
+右クリックし「移動先を指定」を選びます。移動先を別のフォルダとして追加する前に行います。
+元の相対パス、サイズ、音声形式、波形の要約を照合します。内容の完全一致を保証する
+チェックサム機能ではありません。未解析・欠損・不一致・重複登録があれば変更しません。
+
+フォルダを右クリックすると、再スキャン、強制再解析、登録解除を選べます。
+登録解除すると、その登録だけに属する素材のメモや分類は失われます。原音は残ります。
+
+
+03    聴き比べる
+
+⌘1 または右上の小窓ボタンで、DAWの上に置けるミニ表示に切り替えます。
+最小サイズは幅560、高さ514ポイントです。左上のサイドバーボタンでフォルダ、
+プロジェクト、タグを開けます。Escでサイドバーを閉じ、⌘1で通常表示に戻します。
+
+ファイル名で頭出し、一覧の波形でその位置から再生します。下の大きな波形はドラッグできます。
+M で選んだ音の有効なループBPMとキーを試聴基準にします。追加の移調はゼロに戻ります。
+手動でテンポを設定するほか、T を2回以上拍に合わせて押す方法もあります。
+右下のBPMとキーはそれぞれ独立してオン・オフできます。＋／− は半音単位で±12まで。
+中央の半音表示を押すと追加の移調量がゼロになります。
+
+B または「原音」で、試聴中の位置からテンポと移調の補正を一時解除します。
+もう一度押すと元の設定に戻ります。Liveに追従中は、その時点の最新設定に戻ります。
+「原音」が点灯中は ⌘E と ⇧⌘C のWAVもテンポ・音程補正なしで書き出します。
+原音のファイルそのものを渡す場合は一覧からドラッグします。
+
+ループの速度は0.25〜4倍で、目標は20〜999 BPMです。テンポとピッチは個別に処理します。
+ループの解釈が合わないときは [ で半速、] で倍速を試せます。設定で「原速に近い
+倍・半テンポを自動選択」をオンにすると、速度変化が一番小さい候補が選ばれます。
+右クリックのBPM補正はライブラリに保存されます。
+
+Y はBPM、K はキーの別候補です。BPMまたはキーの同期をオンにしてから押してください。
+もう一度押すとその候補を取り消します。0 で別候補と半速・倍速をまとめて解除できます。
+選択を変えると一時的な候補は消えます。採用するときは I で値を確認して保存してください。
+
+キー同期は素材全体を移調します。J で「構成音を合わせる」と「主音を合わせる」を
+切り替えます。AマイナーからCメジャーへは、構成音なら0半音、主音なら＋3半音です。
+単音はどちらでも主音に合わせます。和音を構成する音ごとの移動は行いません。
+音程が安定してずれている場合、キー同期時にA=440 Hzへ微調整します。
+「設定」で補正を切れます。I で元のずれをセント単位で修正できます。
+
+ワンショットのBPMは変更しません。初期設定ではサンプラーと同様、ピッチを上げると
+短くなります。「設定 → ワンショットの移調 → 長さを維持」も選べます。
+「設定 → 無音部分の扱い」で、単発音の先頭に3ms以上ある完全な無音を飛ばせます。
+ループ前後の補正は初期設定でオフです。有効にすると、テンポ同期時に両端に十分な
+無音があり、取り除くと8分音符単位で2拍以上に合う場合だけ余白を詰めます。
+Liveと同じ拍子で小節にぴったり収まる場合は、7/16のような短い小節も扱えます。
+通常のテンポ同期でも7/8などの半拍を含むループに対応します。B で全体を聴けます。
+
+波形は全体を表示し、リズム解析は連続した最大24秒を使います。25秒を超える録音の調は
+冒頭・途中・終盤からも調べます。音声から単音の音名や主音とスケールを推定します。
+長調・短調を含む25種類に対応します。使われている音が少ないリフでは複数のスケールが
+成り立つこともあります。K で比較し、I で原音の調を指定できます。
+音名や番号だけをファイル名からキーやテンポとして採用することはありません。
+「120 BPM」などの明記があり、音声の別候補か半分・倍のテンポと1%以内で
+一致すると、その候補を優先します。名前の数字でテンポを丸め直すことはありません。
+「F#m」「B♭ Major」などの明記が音声の第2候補と一致すると、その調を優先します。
+調の表記が複数あり食い違う場合や、単音、ワンショットでは調を切り替えません。
+ファイル名を使った場合はプレーヤーに表示します。I で音声のみの解析結果を確認し、
+Y でテンポ、K で調を比較できます。手動補正は常に優先されます。
+
+複雑な和声、長い余韻、テンポの揺れ、音程の不明瞭な素材では空欄や誤判定があります。
+推定スコアは判定の手がかりです。I で補正とメモを保存できます。補正は再解析しても
+残ります。「自動判定に戻す」で補正を解除できます。
+
+「設定 → 試聴パフォーマンス」で意図的な拍待ちや途中のシークを除いた直近128回の試聴を確認できます。
+準備済みの音は、次のオーディオ処理から出力できます。計測値は再生要求から
+Core Audioの最初のバッファの出力予定時刻までです。ファイル内の無音、Bluetooth、
+スピーカーなどの実際の遅延とは異なります。機器によっては時刻を取得できません。
+音切れがある場合は有線出力、ローカルSSD、DAWと同じオーディオ機器で確認してください。
+
+
+04    プロジェクトとタグ
+
+⌘N でプロジェクト、⌘T でタグを作成します。Shiftや⌘で複数行を選び、
+左の分類にドラッグします。行を右クリックしても追加・解除できます。
+同じ素材を複数のプロジェクトやタグに入れても、元の音声は複製されません。
+F でお気に入りに登録、最近の試聴から聴き直した音も確認できます。
+
+プロジェクトを右クリックし「試聴設定を記憶」を選ぶと、その時点のBPM、キー、
+追加の移調量、倍・半テンポの設定を保存します。プロジェクト名を押すと呼び出します。
+Liveに追従中はLive側を優先します。保存した設定を使うには、追従をオフにして
+プロジェクトを選び直してください。タグには試聴設定を保存しません。
+
+DAWへ渡す原音は行をドラッグするか ⌘C でファイルをコピーします。
+試聴のテンポとピッチを反映する場合は ⌘E で別名のWAVに書き出します。
+48 kHz、ステレオ、32-bit floatで先頭から末尾まで処理します。無音補正は反映されます。
+モニター音量や繰り返しは含みません。
+4 GBを超えるWAVには対応していません。既存のファイルは上書きしません。
+
+「WAV準備」を押し、「ドラッグ」に変わったら、そのボタンからDAWにドラッグできます。
+クリックするとファイルをコピーします。元のファイルが必要なときは一覧からドラッグします。
+
+⇧⌘C は試聴設定で新しいWAVを作り、クリップボードにファイルとしてコピーします。
+初回に保存先を選びます。「設定 → コピー用WAVの保存先」で変更できます。
+次回以降も新規ファイルを作ります。ファイルのペーストに対応したアプリで ⌘V を使うか、
+保存先からDAWにドラッグしてください。生成したWAVは自動削除しません。
+DAWが参照している場合はその場所に残してください。
+
+別のMacにプロジェクトを持ち出すには、プロジェクト名を右クリックして
+「原音をまとめてコピー」を選びます。選択行のみに対しては ⇧⌘E も使えます。
+Samples フォルダと Relay Project.json が入った新規フォルダを作成します。
+コピー先に同じ名前があれば、連番を付けます。音声の共有権限は事前に確認してください。
+プロジェクトの一覧にはタグ、メモ、お気に入り、補正と、保存済みの試聴設定が入ります。
+ファイルの絶対パスや、ほかのプロジェクト名は書き込みません。
+
+フォルダごと移動し、移動先で「ライブラリ → Relayプロジェクトを読み込む」から
+Relay Project.json を選びます。Samples の音声はその位置で登録されます。
+同名のプロジェクトは別名で作られます。タグとお気に入りは統合し、空でないメモと
+手動補正は移動先のものを優先します。自動推定は移動先でやり直します。
+
+
+05    Ableton Live 11 / 12
+
+1. 「Live → 連携スクリプトを設定・更新」でLiveが使用するUser Libraryを選びます。
+   通常は ~/Music/Ableton/User Library です。Remote Scripts/UCKM_Relay を作ります。
+   対応する旧版は確認後に更新できます。更新前の relay.py はUser Library内の
+   UCKM Relay Backups に保存します。編集済みのスクリプトはそのまま残ります。
+2. Liveを再起動します。設定の「Link、テンポとMIDI」で空きコントロールサーフェスに
+   UCKM Relay を選び、入力と出力は「なし」にします。項目名はLiveの版により異なります。
+3. RelayのLiveメニューで「テンポとスケールに追従」を選びます。Liveでスケールを
+   オンにすると対応するキーも反映します。テンポだけ、スケールだけの追従もできます。
+   両方に追従中、片方だけ手動指定すると、もう片方は引き続きLiveに合わせます。
+
+素材と曲の拍子が同じなら「Live → 曖昧なループはLiveの拍子を優先」を試せます。
+初期設定はオフです。2つのBPM候補のうち、別候補だけがちょうど小節に収まり、
+曲のテンポにも十分近い場合に限って試聴に使います。波形下に「Live 7/8」などと
+表示します。素材のBPMが明記・手動補正済みなら切り替えません。Y / 0 で戻せます。
+選択後のテンポオートメーションで候補は変わりません。拍子変更時は再判定します。
+この候補を保存する場合は I でBPMを入力します。異なる拍子を混ぜる場合はオフを推奨します。
+
+「Live → ループの再生タイミング」でテンポ同期中のループの鳴り方を選びます。
+
+・すぐに再生    初期設定です。素材の頭から聴きます。
+・Liveの再生位置からすぐに再生    リピートがオンになります。曲が進む位置で
+  次の素材に切り替えます。アレンジメントループ内ではその先頭が基準です。
+  Liveの再生開始や大きなジャンプにも追従します。自分で波形上の再生位置を選ぶと、
+  その指定を優先します。再びLiveに合わせるにはファイル名をクリックします。
+  リピートを切ってから戻すと、手動で頭出しをしていないループは曲に合流します。
+  リピートがオフ、または拍数が合わない素材は頭から鳴ります。
+・次の4分音符    次の拍まで前の試聴音を続けます。
+・次の小節頭またはループ先頭    変拍子やアレンジメントループに合わせて切り替えます。
+
+次の拍や小節頭に準備が間に合わなかったときは、次に鳴らせる拍や小節頭に合わせ直します。
+ワンショットや位置が取得できない場合はそのまま再生します。Liveの停止中やカウント中も
+次の拍を待ちません。Liveを止めてもRelayの試聴を自動停止する設定ではありません。
+「テンポ変更時の拍のずれを補正」は、拍に揃えたループの速度を一時的に調整します。
+通常は±2%以内です。連続するテンポ変化と出力待ちの長さを確認できた場合だけ、
+予測を含めて最大±4%まで調整します。
+拍・小節を待って始めた後に位置を飛ばした場合は、再度素材を選んで合わせ直してください。
+補正値はWAVへの書き出しに入りません。機器の遅延が気になる場合は、メトロノームを
+聴きながら「出力のタイミング補正」を調整します。負で早く、正で遅くなり、出力機器ごとに
+±250msまで記憶します。LiveとRelayの出力先を揃えると確認しやすくなります。
+
+0.2.2以前からの更新時は、連携スクリプトも更新してLiveを再起動してください。
+再生位置の通知が使える環境では、大きなジャンプを画面更新の合間にも検出します。
+連携は同じMac内の UDP 127.0.0.1 ポート47823 を使います。テンポ、ルート、
+スケール、拍子、ループ範囲、再生状態と位置を受信します。音声やセット名は送らず、
+Liveの設定も変更しません。長調、短調、ドリアンなどの7種に加え、ペンタトニック、
+ブルース、ハーモニックマイナー、平調子など全25種に対応します。名前が一致しない場合は
+構成音も調べます。未対応の場合は取得できる主音のみ使います。
+終了通知または約2秒の無通信で手動設定に戻ります。「Live → 接続診断」で連携の版、
+信号の到着、拍のずれを確認できます。表示はこのMac内の時刻と再生位置に基づきます。
+Liveの画面更新、音声出力機器、負荷で精度が変わります。
+
+つながらないときはUser Library、Liveの再起動、サーフェスの割当、ポートの競合を
+確認してください。不要になったらLive側で割当を外し、終了後に設置した UCKM_Relay
+フォルダをRemote Scriptsから移動します。
+
+
+06    バックアップとプライバシー
+
+「ライブラリ → ライブラリをバックアップ」で、検証済みの .sqlite3 を作ります。
+データベースは保存時点のパス、波形、解析、手動補正、履歴、分類、メモを含みます。
+音声本体とmacOS側のアプリ設定は含みません。音声は別途バックアップしてください。
+個人名を含むパスやメモがあるため、データベースの共有には注意してください。
+
+保存場所    ~/Library/Application Support/UCKM/Relay/
+ファイル    Relay.sqlite3
+キット      同じ場所の Relay Starter Kit フォルダ
+
+復元時はRelayを完全に終了します。Finderの「移動 → フォルダへ移動」で保存場所を開き、
+Relayフォルダ全体の控えを作ります。現在の Relay.sqlite3 と末尾が -wal、-shm、
+-journal の関連ファイルがあれば、まとめて別の退避用フォルダへ移します。
+信頼できるバックアップのコピーを保存場所に置き、Relay.sqlite3 に名前を変更して起動します。
+以前の関連ファイルを別のバックアップと組み合わせないでください。音声は従来と同じパスに
+置いてください。別のMacへの移行にはプロジェクトのコピーと読み込みが便利です。
+
+解析はこのMac内で完結します。アカウント、音声のアップロード、利用状況の送信はありません。
+アプリに含むライブラリと学習データの出典は、アプリ内の Notices.txt に記載しています。
+
+
+07    ショートカット
+
+[ ／ ]    半速・倍速                  0         別候補と半速・倍速を解除
+Y ／ K    別のBPM・キー候補           J         構成音・主音を切り替え
+↑ ↓       前後の音を試聴             →         選択中の音を先頭から再試聴
+← / ⇧→    5%戻る / 5%進む
+Space     一時停止・再開             Return    先頭から試聴
+Esc       停止・検索語をクリア       ⌘.        停止
+F         お気に入り                 S         似た音・戻る
+A         基準音と候補を切り替え     ⇧S        選択中の音を基準にする
+⇧⌘F       ファイルから似た音を検索
+R         ランダム                   I         詳細・補正
+L         リピート                   N         連続試聴
+M         この音に合わせる           T         タップテンポ
+B         原音と比較                 ⌘1        ミニ表示の切り替え
+⌘F または /  検索                     ⌘O        追加
+⌘N        プロジェクトを作成         ⌘T        タグを作成
+⌘R        Finderで表示               ⌘C        原音のファイルをコピー
+⌘E        試聴音をWAVに書き出す      ⇧⌘C       試聴音をWAVにしてコピー
+⇧⌘E       原音をまとめてコピー
+⇧⌘T       スキンを選択
+⌘,        設定                       ⌘/        使い方
+
+
+ENGLISH    /    UCKM RELAY
+
+
+01    Get started
+
+Use macOS 12 or newer on an Intel or Apple Silicon Mac. Open the disk image
+and drag Relay.app to Applications. If you downloaded the ZIP, unzip it and
+copy Relay.app from the extracted folder instead. Both contain the same app.
+
+This preview is ad hoc signed. It has no Apple Developer ID or notarization.
+Verify the source and checksum before opening it. If macOS blocks a trusted
+copy on first launch, use the app-specific Open Anyway option in System Settings
+→ Privacy & Security. Keep system-wide protection on.
+
+Quit Relay before replacing the app. If the library format changes, Relay
+saves Relay - schema <old version> - <number>.sqlite3 beside the database.
+The upgrade stops if this backup fails. To roll back, restore that snapshot
+as described below. The earlier preview cannot open the upgraded database.
+Changes made after the upgrade will be absent from the snapshot.
+
+1. Turn your monitoring level down. Choose an output and language in Settings.
+2. Choose Try the starter kit, or Library → Open starter kit. Relay generates
+   24 original sounds on this Mac. Click 02 Amber Keys.wav. It plays at 94 BPM
+   in A minor when matching is off.
+3. Set the lower BPM field to 124 and Key to C → C min. The keys play 1.32×
+   faster and three semitones higher. Press L to loop.
+4. Press ⌘E to render a new WAV with those settings. Your original stays intact.
+
+
+Press Right to replay the selected sound from the beginning. This keeps Live
+tempo and key matching and bypasses the beat wait for this audition.
+Left seeks back 5%, Shift+Right seeks forward 5%. Text fields keep their keys.
+
+Press R or the shuffle button to audition a random sound from the current
+results, including filters, folders, projects, tags and similar sounds.
+With an unchanged list, shuffle goes through the sounds before repeating.
+Shift+R clears filters and picks from the entire library. Use the arrow by
+shuffle to switch to Favorites or Unplayed, or right-click a folder to
+include its subfolders. Press R again to keep exploring that selection.
+Unplayed uses Relay's playback history. A sound you just heard stays visible
+until the next refresh, but is skipped when you press R again.
+
+Drag the right edge of the sidebar to make room for folder and project names.
+Drag a divider in the header to resize columns. For long filenames, drag the
+divider after the name to the right. Resize the waveform from its left edge.
+Relay remembers the column widths separately for the main and mini windows.
+Double-click the sidebar edge to reset its width. Double-click any header
+divider to reset all column widths in the current view.
+
+Open Settings → Skin (Shift+Cmd+T) to choose from eight color schemes.
+Hover over a thumbnail or use the arrow keys to preview while listening.
+Click or press Return to save your choice. Esc restores the previous skin.
+Select Relay Classic to return to the default.
+
+
+02    Find and audition sounds
+
+Use Add folder, ⌘O or a Finder drop. You can audition a file as soon as
+its name appears. Relay queues imports and prioritizes the selected file for
+analysis. When an estimate arrives, the preview adapts to your settings.
+
+Relay recognizes WAV, WAVE, W64, AIF, AIFF, AIFC, FLAC, MP3, M4A, AAC, ALAC and CAF
+extensions. Compressed formats depend on installed macOS decoders. Stereo
+audition uses the first two channels of multichannel files and duplicates
+mono. Folder scans skip hidden items and symbolic links.
+
+Search matches file paths, sound families, notes, tags and projects. Combine
+words with spaces. Press Return or Down to audition the first result and Esc to
+clear the search. Click a column heading to sort. Use Settings to show folders
+under filenames.
+
+Find similar sounds
+
+Select a sound and press S to pin it as A. Relay ranks up to 200 analyzed
+sounds across your library by acoustic features. It excludes the reference,
+silent files and unavailable sounds. Try 03 Asphalt Kick.wav in the starter
+kit, click 14 Hollow Kick.wav and press A a few times to compare them.
+
+• Click a result to play B. The A key switches between the reference and
+  the last candidate. The onscreen A and B buttons audition each sound.
+  The B key still toggles original audio versus the matched preview.
+• Overall combines timbre, dynamics, timing and duration. Timbre prioritizes
+  the balance of frequencies and overtones. Attack favors the first 120 ms,
+  Tail the sustain and decay, and Rhythm the relative positions of accents
+  across tempos. In mini view, use the menu beside the reference.
+• Match is a similarity score from 0 to 100. Higher means closer on the
+  chosen dimension. It is not a probability. Hover a row for all five scores.
+• Use the sidebar to narrow results to a folder, favorites, a project or a
+  tag. Search terms, type, BPM and key filters also apply. Choose All samples
+  to widen the scope again.
+• Use ⇧S or Use as A to explore from a result. The curved arrow steps back
+  through previous references. S returns to your earlier search and scroll position.
+• Drop one file onto Similar or press ⇧⌘F for a temporary reference.
+  Relay analyzes the file locally and leaves it out of the library and
+  playback history. Add it to the library to edit or favorite it.
+
+BPM and Key above the table filter original sounds. BPM and Key in the player
+set the preview target. In the upper Key menu, choose Related keys and notes
+to include keys sharing the target's seven scale tones and notes belonging to
+that scale. The ≈ symbol identifies this filter. Choose the command again to
+update it after changing targets.
+
+Press ⌘1 or the small window button at the top right to float a compact
+browser over your DAW. Drag its edges to resize down to 560 × 514 points.
+Use the sidebar button to reach folders, projects and tags, Esc to dismiss
+the sidebar, and ⌘1 to restore the full window.
+
+Click a filename to audition from the beginning. Click a row waveform to jump
+to a position. Drag across the large waveform to scrub. Use M to set the active
+sample's known loop tempo and key as your targets. It resets extra transposition.
+Set a tempo directly or tap T at least twice. Enable tempo and key separately.
+Use + and − for up to 12 additional semitones either way. Click the semitone
+readout to reset it.
+
+Press B or click Dry to compare the original tempo and pitch at the current
+position. Press again to apply the latest target, including changes received
+from Live. Export and Copy preview as WAV use the unprocessed tempo and pitch
+while Dry is on. Drag a row for the original file.
+
+Loop tempo and pitch are independent. Use a 20–999 BPM target within a
+0.25×–4× playback ratio. Press [ for half speed or ] for double speed. In
+Settings, automatic half or double tempo favors the smallest rate change.
+Right-click to save a correction to the library.
+
+Press Y for an alternate source BPM or K for an alternate key. Enable the
+corresponding match control first. Press the key again to switch back. Press
+0 to clear both choices and half/double speed. They reset on selection change.
+Press I to review the values and save a correction.
+
+Press J to switch between matching scale tones and matching tonics. A minor
+to C major uses 0 semitones for shared scale tones or +3 to match the
+tonic. A single note follows the tonic in either setting. Pitch changes
+transpose the entire sample. Chord voices stay together. When the source
+has a reliable tuning offset, key matching compensates it against A=440 Hz.
+Disable this in Settings or edit the source offset in cents with I.
+
+One-shots ignore BPM. The default sampler mode shortens a sound as its pitch
+rises. To preserve duration, select Settings → One-shot pitch → Keep duration.
+Under Silent edges, skip at least 3 ms of digital silence before a hit. The
+optional loop setting only trims silence on both sides during tempo matching
+when the result spans at least two quarters and fits a whole number of eighth
+notes. Shorter complete bars can also fit when following Live, including 7/16.
+Tempo matching also fits odd meters such as 7/8. Dry restores the full source.
+
+Rhythm analysis uses up to 24 consecutive seconds. Key analysis also samples
+the middle and ending of recordings longer than 25 seconds. The waveform spans
+the full file. Automatic estimates include single notes and 25 scales. A
+sparse riff may fit several scales. Use K to compare and I to set the source.
+An explicit label like “120 BPM” can select a measured alternative or
+a half/double reading within 1%. It cannot fill a blank or round the tempo.
+A key like “F#m” or “B♭ Major” can select a matching second audio estimate.
+Relay ignores conflicting key labels, bare notes and key labels on one-shots.
+The player identifies filename selections. Press I to see the original audio
+estimate, Y to compare tempos or K to compare keys. Manual edits take priority.
+
+Loose timing, long tails, tempo drift and complex harmonies can produce
+ambiguous results. A blank field means no estimate. Model scores indicate
+support. Press I to correct an estimate or write a note. Corrections survive
+rescans. Use analysis restores automatic values and keeps your note.
+
+Settings → Audition performance reports up to 128 recent starts.
+Deliberate beat waits and seeks are excluded.
+It measures the interval from the playback request to Core Audio's scheduled
+first buffer time, where available. Silence in the recording, wireless output
+and acoustic latency can change what you hear. No hardware configuration is
+changed. A wired device and local SSD are useful when troubleshooting.
+
+Rescan on launch can be disabled in Settings. Use the circular arrow below
+the table to rescan or the stop button to cancel an import. Reconnect an
+offline drive at the same path and rescan to revive missing files. Right-click
+an offline source and choose Locate moved source before registering the new
+location separately. Relay checks all relative paths, sizes, formats and
+waveform summaries. The summaries cannot guarantee identical bytes.
+Incomplete matches, missing analyses or overlapping registrations stop the
+operation without changing the catalog.
+
+Right-click a folder to rescan, reanalyze or remove its registration. Removing
+a source loses annotations for files unique to that source. Audio stays on disk.
+
+
+03    Projects, tags and transfer
+
+Create a project with ⌘N or a tag with ⌘T. Select rows with Shift or ⌘,
+then drag to the sidebar or use the context menu. A single sample can be in
+many collections without duplicating any audio.
+
+Right-click a project and choose Remember preview to store the current tempo,
+key, transposition and half/double setting. Click the project name to recall
+them. A connected Live Set takes precedence when Follow Live is enabled.
+Disable following and click the project again to recall its settings.
+
+Drag rows or press ⌘C for the original files. To include pitch and tempo
+changes, export a new WAV with ⌘E. The selected sound, including any silent
+edge adjustments, is rendered from start to end at 48 kHz,
+stereo, 32-bit float, independent of monitor volume and looping. Exports must
+fit the 4 GB WAV size limit. Existing files are protected against replacement.
+
+Click Prep WAV. When it turns into Drag WAV, drag the button into your DAW
+or click to copy the file. Row drags always supply original files.
+
+Press ⇧⌘C to save a new rendered WAV and copy its file URL for pasting.
+Choose a permanent folder the first time. Change it in Settings → Folder for
+copied WAVs. Use ⌘V in an app that accepts file URLs or drag the WAV from
+this folder into your DAW. Copies stay on disk. Keep any files used by a DAW
+session in place.
+
+Choose Collect originals on a project or tag, or ⇧⌘E on a selection. Relay
+creates a new folder with Samples and Relay Project.json. Duplicate names
+get numeric suffixes. The list contains notes, tags, favorites, corrections
+and any saved project target. It omits absolute paths and unrelated project
+names. Check your sample licenses before sharing the folder.
+
+Move the whole folder to its permanent location on another Mac. Choose
+Library → Import Relay project and open Relay Project.json. Relay registers
+the adjacent Samples folder in place and creates a new project. Existing
+tags and favorites are combined. Existing nonempty notes and manual settings
+take precedence. The new Mac runs its own analysis on the original audio.
+
+
+04    Ableton Live 11 / 12
+
+1. Choose Live → Set up or update the script. Select the active User Library,
+   usually ~/Music/Ableton/User Library. Relay creates Remote Scripts/UCKM_Relay.
+   A recognized older version can be updated after confirmation. Relay copies
+   its relay.py to UCKM Relay Backups in the User Library first. Custom scripts
+   are left untouched.
+2. Restart Live. Select UCKM Relay in an empty Control Surface slot under
+   Settings → Link, Tempo & MIDI. Set both input and output to None.
+3. Choose Follow tempo and scale. Enable Scale in Live for key matching.
+   Follow either setting independently. Changing one target manually keeps
+   the other linked when following both.
+
+For material in the same time signature as your Set, try Live → Use Live’s
+meter for ambiguous loops. Off by default. If only the second detected tempo
+fits whole bars and is close enough to the Set, the deck shows e.g. Live 7/8.
+Explicit BPM labels and manual corrections take priority. Y or 0 reverts the
+choice. Meter changes can update it, tempo automation alone cannot. To keep
+it, enter the BPM in the editor (I). Leave off for mixed meters.
+
+Live → Loop launch controls how loops join a playing Set with tempo follow.
+
+• Immediately starts from the beginning of the sample. This is the default.
+• Now at Live position enables Repeat. Switch sounds mid-phrase at the current
+  transport position. The active Arrangement loop start takes precedence.
+  A restart or major timeline jump can rejoin the Set. Seeking manually
+  within the waveform gives your chosen playback point priority.
+  Click the filename to rejoin. Turning Repeat back on also rejoins a
+  running Set if you have not sought manually.
+  Without Repeat or a reliable loop length, playback starts from the top.
+• Next quarter note keeps the outgoing preview audible until the next beat.
+• Next bar or loop restart follows the meter and Arrangement loop bounds.
+
+If a scheduled start misses its beat, Relay tries the next available beat or bar.
+One-shots start immediately. A stopped transport, count-in or missing position
+also bypasses the grid. Stopping Live leaves auditioning available. Drift
+correction for synchronized loops can temporarily adjust the playback rate by
+up to ±2%. During a confirmed tempo ramp with a known decoder queue,
+the total including tempo prediction can reach ±4%. For quarter or bar
+launches, choose the sound again after a large jump. WAV export always
+uses the nominal target. Adjust Output offset
+by ear against the metronome, ideally on the same audio interface. Negative
+values start earlier, positive later, up to ±250 ms per output device.
+
+If upgrading from 0.2.2 or earlier, update the script and restart Live.
+When position events are available, the new script can detect large jumps
+between display updates.
+
+The script sends tempo, root, scale, meter, loop bounds and playback state
+and position to UDP 127.0.0.1 on port 47823. It sends no audio or Set names
+and never changes Live. The 25 supported scales include the seven diatonic
+modes, pentatonics, blues, harmonic minor and Hirajoshi. The script checks
+intervals if the name is unfamiliar and falls back to the root when available.
+Manual settings return on disconnect or after about two seconds of silence.
+
+Live → Connection diagnostics shows the bridge version, delivery timing and
+alignment error. These measurements use local clocks and the rendered cursor.
+Live's update interval, device latency and system load affect audible timing.
+If disconnected, check the User Library, restart Live, verify the Control
+Surface assignment and check for port conflicts. To uninstall, remove the
+assignment, quit Live and move UCKM_Relay out of Remote Scripts.
+
+
+05    Backups and privacy
+
+Choose Library → Back up library to create a verified SQLite snapshot. It
+includes paths, analysis, waveforms, history, favorites, projects, tags and
+notes. Keep independent backups of your audio files and Mac preferences.
+The database can contain private paths and notes. Treat it accordingly.
+
+Data folder    ~/Library/Application Support/UCKM/Relay/
+Database       Relay.sqlite3
+Starter kit    Relay Starter Kit inside the data folder
+
+To restore, quit Relay completely. In Finder, use Go → Go to Folder to open
+the data folder and keep a copy of the whole folder. Move the existing
+Relay.sqlite3 and any associated -wal, -shm and -journal files together to
+a separate recovery folder. Place a copy of a trusted backup at the original
+location, name it Relay.sqlite3 and reopen Relay. Never mix a backup with
+sidecar files from a different database. Original audio paths must still be
+accessible. Collect originals is useful when moving a project between Macs.
+
+All analysis is on-device. Relay has no account requirement, audio uploads
+or usage telemetry. See Notices.txt for library licenses and dataset credits.
+
+
+06    Shortcuts
+
+[ or ]     Half / double speed      0          Restore source readings
+Y or K     Alternate BPM / key      J          Scale tones / tonic
+↑ ↓        Previous / next          →          Replay selected sound now
+← / ⇧→     Seek back / forward 5%
+Space      Pause / resume           Return     Retrigger
+Esc        Stop / clear search      ⌘.         Stop
+F          Favorite                 S          Similar / back
+A          Compare A and B          ⇧S         Use result as reference
+⇧⌘F        Find similar to an audio file
+R          Random                   I          Details and corrections
+L          Repeat                   N          Continuous playback
+M          Match to sample          T          Tap tempo
+B          Compare original         ⌘1         Toggle floating mini view
+⌘F or /    Search                   ⌘O         Add files or folders
+⌘N         New project              ⌘T         New tag
+⌘R         Show in Finder           ⌘C         Copy originals
+⌘E         Export preview           ⇧⌘C        Copy preview as WAV
+⇧⌘E        Collect originals
+⇧⌘T        Choose a skin
+⌘,         Settings                 ⌘/         Shortcuts

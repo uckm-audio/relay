@@ -1,0 +1,4 @@
+8dddd4ce4d304ba08705c1e9443b2f3290413f5e40feba8c0b38e1c69340b10f  UCKM-Relay-0.2.9-mac-universal.dmg
+bad001b2ba9fb13202c4b1f56f1c2661cdc0222da7f6f38c726d3d9fa70804de  UCKM-Relay-0.2.9-mac-universal.zip
+122a2b76e4e4db22b54fdb7e67b895814470dbc577d79d96723c21312f8db845  UCKM-Relay-0.2.9-Windows-x64.zip
+8444bff4501e6efbde0ec33e3546666ce861aa118fe7df18919c3f2bea93c58b  UCKM-Relay-0.2.9-Windows-x64-Setup.exe
