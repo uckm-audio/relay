@@ -79,6 +79,36 @@ with original sounds. It also uses excerpts of the training split's recorded
 performances. These were segmented, retimed, padded and reduced to features
 for tempo ranking and event classification. Additional mixtures with
 NSynth chords and melodies at different levels were used for key ranking.
+For single-hit selection, the first 20 beats of 318 training recordings
+provided 402,884 labeled windows for the onset model. The two drum-role models
+used 12,057 extracted onsets and 3,200 procedural examples. One includes
+onset context and the other uses only stored measurements.
+The six-way articulation models use 8,413 isolated training events plus
+3,200 procedural examples and 4,096 NSynth training notes. Two different
+amounts of silence were added around each recorded training event for the
+padded-candidate model. All three models also allow an unclassified result.
+The overlapping-hit model uses 10,690 captured attacks from the training
+split, 8,000 generated examples and 4,096 NSynth training notes. It estimates
+kick or snare with a hi-hat or cymbal and can decline to suggest a pair.
+The optional candidate waveform check uses spectral features of attacks
+from the GMD training split, generated one-shots and NSynth training notes.
+With resampling and pitch variation, these provide 16,809, 7,120 and 3,200
+examples respectively. The learned parameters are included.
+For loop retrieval, the model uses 279 training performances and 450
+generated examples. Three variations of each supplied 2,187 feature
+vectors. Edits include time shifts, changes in speed and filtering,
+and repetition. The application includes the learned feature weights.
+A separate drum-pattern model uses 1,866 overlapping 4-, 8- and 16-beat
+windows from the training split. Peak levels and their rises predict four
+groups of playing activity. A passage retrieval screen uses 2,046 clean
+and processed excerpts of 775 training clips in the same split. The
+application contains only the learned weights.
+For comparing drum patterns with different numbers of bars, the same
+1,866 training windows supervise a bar-count estimate and five activity
+groups, separating hats from cymbals. A further six-unit classifier uses
+the 1,866 windows, 768 procedural kits, 768 trains of repeated synthesized
+hits and 3,072 amplitude-modulated notes from the NSynth training split.
+It reduces confusion between a repeating gate on a note and a drum loop.
 No source MIDI or audio is included. Other splits were used for evaluation.
 
 NSynth Dataset (2017)
@@ -95,7 +125,22 @@ and arranged into melodic scales, riffs, chords, progressions, structured
 performances, improvised lines and mixtures
 with GMD drums for note, event, tempo and key classification. The similarity
 metric uses a 16,384-note training subset reduced to gain-normalized features.
-Instrument labels supervise the distance weights. No source audio is included. The validation and test partitions are used for evaluation.
+Instrument labels supervise both the distance weights and a contrastive
+model of timbre, trained on descriptors and waveform summaries. The model
+compares notes at different pitches and velocities. For excerpt retrieval,
+one attack pair and two mid-note pairs were trained on the same 16,384 notes.
+Each note was reduced to four attack excerpts, four mid-note excerpts,
+a shortened render and a whole-file profile. The mid-note excerpts begin
+after the onset, moving earlier for short decays. A separate model trained on
+129,510 matched-length excerpts with variable cuts, noise and short fades
+estimates whether a selected region includes the attack. Only learned
+parameters are included.
+For automatic selection,
+4,096 transitions constructed from training notes provided another 130,235
+labeled onset windows. The context-based drum classifier also uses 4,096
+training note examples to recognize non-drum attacks. These examples use
+cropping, varied gain, short gaps, decays and noise. No source audio is
+included. The validation and test partitions are used for evaluation.
 
 GuitarSet (ISMIR 2018), used for evaluation only
 Qingyang Xi, Rachel M. Bittner, Xuzhou Ye, Johan Pauwels and Juan Pablo Bello.

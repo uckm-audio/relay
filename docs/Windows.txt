@@ -1,4 +1,4 @@
-UCKM Relay 0.2.9   /   Windows Preview
+UCKM Relay 0.5.1   /   Windows Preview
 Windows 10 22H2・Windows 11  /  x64                  English below
 
 ■ 最初の1分
@@ -18,6 +18,17 @@ Windows のセキュリティ設定を無効にしないでください。
 上段の BPM とキーは一覧の絞り込み用です。右下が試聴用です。
 BPM は空欄で解除できます。音程の変換は音全体の移調です。コードの構成音を
 個別に弾き直す機能はありません。
+
+■ 音を絞り込む
+
+Ctrl+F でファイル名、タグ、メモなどを検索します。入力後に ↓ を押すと
+先頭の候補を試聴します。Enter または Tab なら音を鳴らさず一覧に戻れます。
+検索欄の × は入力した文字だけを消します。キーの隣の × は検索語と絞り込みを
+まとめて解除します。選んだフォルダやお気に入りの範囲はそのままです。
+
+上段の「すべて」の矢印から「録音」も選べます。BPM の入力例は 120-130、
+120-（120以上）、-130（130以下）です。波形にマウスを重ねると試聴設定での
+時刻を確認できます。クリックするとその位置から鳴ります。
 
 ■ ランダム試聴
 
@@ -46,7 +57,8 @@ R では除外し、一覧を更新すると表示からも外れます。
 右上の設定 →「スキン」で8種類の配色から選べます。Ctrl+Shift+T でも開けます。
 見本にマウスを重ねるか矢印キーで移動すると、試聴を続けながら配色を試せます。
 クリックまたは Enter で決定し、Esc で変更を取り消します。選んだ配色は次回も
-使われます。元の配色に戻すには Relay Classic を選びます。
+使われます。初期設定は Graphite です。旧標準色を選んでいた場合も Graphite
+になります。他のスキンは更新後も引き継ぎます。
 
 ■ ライブラリ
 
@@ -70,6 +82,186 @@ S で選んだ音を基準に、最大200件を表示します。総合・音色
 右端の折り返し矢印で前の基準に戻ります。外部ファイルを「似た音」に
 ドロップするか Ctrl+Shift+F で選ぶと、登録せずに比較できます。
 
+候補を見本にして絞り込む
+
+1. 02 Amber Keys.wav を選び、S で検索します。上段の A が元の音、B が候補です。
+2. スターターキット24音だけなら、最初の候補は 18 Mist Keys.wav です。
+   この音も好みなら C（＋寄せる）を押します。A はそのままで、両方に近い
+   10 Echo Chords.wav が先頭に移り、試聴できます。
+3. Q で見本の 18 Mist Keys、A で元の音と新しい候補を聴き比べます。
+   B との近さを、A・見本・指定を反映した値の順に表示します。
+
+その方向から離れたいときは Shift＋C（− 避ける）で近い音の順位を下げます。
+見本を Shift＋クリックすると、同じ音への「寄せる」と「避ける」が切り替わります。
+別の候補を見本にするには、その行を右クリックして「この音にも寄せる」か
+「この音を避ける」を選びます。
+見本の ×、Backspace、または今と同じ指定で見本を外します。S で検索を終了します。
+この指定は今回の比較だけに使います。元ファイルやライブラリの解析値は変わりません。
+
+音色の近い候補を探すコツ
+
+「総合」はキック、スネア、タム、シンバル、閉じたハット、開いたハットの
+違いを聴き分け、候補の順番に反映します。判定が曖昧なら音の特徴を優先します。
+ピアノやシンセは、音の出だしと伸びを一緒に囲んでみてください。
+出だしに別の音がかぶるときは、音が伸びている場所を 0.2〜0.5 秒ほど
+Shift＋ドラッグします。「総合」はその区間を候補の途中とも照合します。
+複数の楽器が重なったままのときは、一番はっきり聞こえる場所を選びます。
+
+打音の入る位置で探す
+
+01 Alloy Break.wav を選び、S → 6「打点」を押します。スターターキットの
+24音だけなら 21 Radiant.wav が先頭です。A で聴き比べ、Shift＋2 で音色の
+近さも加味できます。もう一度 Shift＋2 で音色の条件だけが外れます。
+打点は、ドラムループと判断したときに使えます。キックやスネア、ハットなどが
+入る位置を推定しています。細かな連打や重なりで結果が合わなければ 5 で
+全体のリズムも聴き比べてください。
+
+短いドラムと長いドラムを聴き比べる
+
+6「打点」では、4拍子の1・2・4小節のループを同じ拍の細かさで
+比べます。下に「推定  A 1小節 / B 2小節」のように出たら、
+Shift＋A で小節内の拍を合わせて切り替えられます。例えば B の
+2小節目の4拍目で押すと A の4拍目に移ります。A キーだけなら
+頭から聴き比べられます。→ は今選んだ候補の頭出しです。
+
+小節数が違うときは、打点を選んだ状態でもう一度 6 を押します。
+自動・1小節・2小節・4小節から選ぶと、A の条件だけを変えて検索し直します。
+例えば4秒で120 BPMなら、4拍子で2小節です。メニューのBPMは目安です。
+保存済みのBPMやLiveの設定は変わりません。現在のテンポと選んだ小節数が
+合わないときは、推定した拍への切り替えを行いません。
+
+ファイルの先頭を1拍目と仮定します。頭に余白がある音、変拍子、
+倍テンやハーフテンポでは推定がずれることがあります。
+その場合は 5「リズム」も試してください。波形から一致区間や
+開始位置が見つかったときは、そちらを優先します。
+
+短いループが長い録音に含まれるとき
+
+1秒以上のループ、または Shift＋ドラッグで選んだ1〜2小節から、約2倍か
+4倍の長いループを探せます。候補は32秒までの別のファイルです。
+1「総合」で、候補の波形に縦線と下線が出たら X を押してください。下線の
+頭から再生が始まり、その先も続きます。→ でファイルの先頭に戻れます。
+Shift＋A は一致する区間内で拍を合わせ、外では再生の割合を保ちます。
+同じフレーズが繰り返されているときなど、目印が出ない場合もあります。
+
+似たノリのループを探す
+
+1. ループ全体を選び、S で似た音を開きます。まず 1「総合」で音色も含めて
+   聴き比べます。楽器を変えて同じノリを探すなら、5「リズム」を試してください。
+2. 候補 B に縦の目印が出たら X で、A の出だしに近い拍から B を聴けます。
+   上段の B の小さな波形にある目印か、下の「B 1.21 秒」などのボタンも使えます。
+   → は今鳴っている音を先頭から鳴らし直します。
+3. 再生中に Shift＋A を押すと、今聴いている拍に合わせて A と B が切り替わります。
+   同じフレーズを2回、4回繰り返した音にも対応します。音の強弱から位置を絞れない
+   ときは目印を出さず、試聴範囲の同じ割合で切り替えます。
+
+目印は1〜32秒のループを対象にした推定です。元ファイルと書き出し範囲は変わりません。
+テンポを揃えるには、試聴設定でBPMを合わせてください。
+
+目印のある候補だけを続けて聴く
+
+一覧の右端で、縦線はループの拍、短い横線は似た響きの区間を示します。
+X は今の候補の目印から再生します。Shift＋X で目印のある次の候補へ移り、
+一覧の最後まで行くと先頭の目印に戻ります。画面下の目印ボタンを
+Shift＋クリックしても同じです。順番は今の絞り込みと並び順に従います。
+目印がなくても音色やリズムは似ていることがあります。通常の選択で聴けます。
+
+候補 B の似た位置を聴く
+
+波形の下端に短い線が出たら「B の目印から」をクリックするか X を押します。
+目印の先も続けて聴けます。A で基準音に戻り、X でもう一度同じ位置に飛べます。
+→ は今の音の頭から再生します。目印は切り出しや書き出しに影響しません。
+同じ形が何度も出てくるなど、位置が曖昧なときは線が出ません。
+
+波形から一音だけ探す
+
+1. スターターキットの「01 Alloy Break.wav」を選び、下の大きな波形の
+   最初の山を Shift＋クリックします。近くの打音を自動で選び、その音を
+   A として試聴します。候補の「03 Asphalt Kick.wav」を聴いてみてください。
+2. 切り出す位置を決めたいときは Shift を押しながら波形上でドラッグします。
+   左右どちらからでも選べます。最短は10ミリ秒です。Esc で選択や読込を中止します。
+3. 戻る矢印か Backspace で選び直します。S で類似検索を終了します。
+
+同時に鳴っている楽器は一緒に聞こえます。拾えない音や重なった音は
+少し前から次の打音の直前まで手で選ぶと探しやすくなります。
+選択中の A は一時的な音です。元ファイルや登録済みの解析は変わりません。
+A の範囲だけを書き出すには A を鳴らしてから Ctrl+E、原音ファイル全体の
+コピーには Ctrl+C を使います。試聴のテンポやキー補正を外すには B を押します。
+範囲を書き出すと、ファイル名に [500-1500ms] のように元の音での位置が付きます。
+
+音の途中から、同じ楽器の別の音を探す
+
+1. ベースや鍵盤の大きな波形で、他の楽器に埋もれていない部分を
+   Shift＋ドラッグします。迷ったら0.2〜0.5秒ほど選びます。
+2. 総合では、選んだ A に音の出だしが入っているかを自動で推定します。
+   画面上部の「自動」の横には、重く見ている方が表示されます。
+   判断が難しいときは両方を使います。
+3. フェードや重なりで狙いと違ったら、メニューから「音の途中から始まる」
+   または「音の出だしを含む」を選びます。H でも切り替えられます。
+   総合で探し直して最初の候補を試聴します。A で同じ区間と聴き比べ、
+   Shift＋H で自動に戻します。絞り込みと書き出し範囲はそのままです。
+
+この切り替えは手で選んだ55〜950ミリ秒の区間に使えます。
+幅が狭いときは比較欄のメニューから「区間 A」を開きます。
+音色、アタック、余韻、リズムは、それぞれの特徴だけを優先する別の指定です。
+
+重なった打音を選ぶ
+
+1. 「01 Alloy Break.wav」の最初の山を Shift＋クリックします。
+   「キック + ハット」と出たら、H でハットに近い音を探します。
+   スターターキットだけなら「09 Dry Hat.wav」が自動で鳴ります。
+2. A で元の打音と聴き比べます。もう一度 H を押すとキックを優先します。
+   Shift＋H で自動の並びに戻ります。絞り込みはそのままです。
+3. 推定が違うときは打音メニューでキック、スネア、ハット、シンバルを選びます。
+   幅が狭いときは、比較欄のメニューから「打音を選ぶ」を開きます。
+
+二つの打音を推定したときは、先頭候補と違う方を先に提案します。
+推定がないときは H で4種類と自動を順に試せます。音の重なりは残ります。
+A の試聴や書き出しに使う範囲も同じです。手動の区間選択やファイル全体の
+比較では打音メニューは出ません。
+
+候補の波形を照合する
+
+1. スターターキットだけのときは、06 Borderline.wav の先頭の山を
+   Shift＋クリック。打音メニューでキックを選ぶと 03 Asphalt Kick.wav が鳴ります。
+2. 一覧が出たら「照合」をクリックするか P を押します。
+   P1 が付いた 14 Hollow Kick.wav に移ります。03 は P2 です。
+3. A で元の一打と比べます。別の音を試聴しても印は残ります。
+   検索条件を変えると印は消えます。
+4. 「次へ」が出たら P を押します。最初の候補が 14 なら次は 03、
+   もう一度押すと 14 に戻ります。最大3音を順に試聴できます。
+   1/3 は3音のうち1音目の意味です。Shift＋P で初めから照合します。
+   照合中は「中止」、P、Esc のいずれかで止めます。
+5. 「次へ」を右クリックすると候補名が並びます。聴きたい音を直接選べます。
+   画面が狭いときは比較欄のメニューを使います。一覧で P2 の行を選ぶと、
+   次の P は P3 に進みます。候補が2音なら P1 に戻ります。
+
+キックを指定した場合はハットと重なっても、低音とアタックの両方を比べます。
+自動のまま探した場合や、ファイル全体を選んだ場合には楽器を限定しません。
+
+2秒以内の音ならファイルを選んで S → P でも照合できます。
+Shift＋ドラッグで2秒以内の区間を選んでから P も使えます。
+照合では、今の候補の上位96件から、2秒以内の短い音を選んで立ち上がりを
+読みます。強く一致する波形がなければ、今の音をそのまま聴けます。
+一覧の順位や点数は変わりません。似た別テイクを選ぶこともあります。
+狭い画面では、比較欄のメニューから「候補の波形を照合」を選べます。
+
+近さの見方と絞り込み
+
+・1 は総合、2 は音色、3 はアタック、4 は余韻、5 はリズム、6 は打点です。
+  例として 2 の後に Shift＋3 で音色とアタックを一緒に優先します。
+  特徴を Shift＋クリックしても追加・解除できます。1 で総合に戻ります。
+・画面上の A と B で聴きたい方を選びます。A キーで交互に試聴できます。
+  Shift＋A はループの対応する拍、または試聴範囲の同じ割合に切り替えます。
+  長さの違う音の余韻も、Liveの次の拍を待たずに聴き比べられます。
+・D で解析値と波形が一致する重複を省きます。もう一度押すと再表示します。
+  元ファイルは削除されません。似た音でも違いがあれば候補に残ります。
+・V または「各フォルダ1音」で、候補から各フォルダの最も近い音を残します。
+  違うパックを聴き比べるときに便利です。もう一度 V で元の候補に戻ります。
+  ボタンが見えないときは、特徴を選ぶメニューにも同じ項目があります。
+・G は検索前のフォルダやフィルターとライブラリ全体を切り替えます。
+  候補を新しい A にするには Shift＋S、前の A と B に戻るには Backspace です。
+
 ■ Ableton Live 11 / 12
 
 1. 上部の Live →「連携スクリプトを設定」で、Liveが実際に使っている
@@ -80,9 +272,12 @@ S で選んだ音を基準に、最大200件を表示します。総合・音色
    追加します。入力・出力は「なし」にします。キーも送るには、Live側で
    スケールを有効にしてください。
 3. Relayの Live →「テンポとスケールに追従」を有効にします。緑の点が
-   接続・追従中の目印です。手動で目標を変更したら、必要に応じて再度
+   接続・追従中の目印です。「原音」ではLiveの再生位置からも独立します。
+   B でもう一度補正を戻せます。手動で目標を変更したら、必要に応じて再度
    有効にします。「ループをLiveの再生位置に合わせる」は繰り返しも有効に
    します。対応するループを、再生中の曲の位置に合わせて試聴できます。
+   候補の行にポインターを置くと、その拍の近くを短く読み込みます。
+   クリックするまでは今の音が鳴り続けます。
 
 通信は同じPCの UDP 127.0.0.1 ポート47823で、Liveから一方向です。
 音声をLiveへ送る機能はありません。素材を使うには行をドラッグするか、
@@ -96,6 +291,16 @@ UCKM_Relay フォルダを取り除きます。
 Enter              先頭から再生       Esc        停止 / 類似検索を終了
 →                  選択中の音を先頭から再試聴
 ← / Shift+→        5%戻る / 5%進む      R          ランダム試聴
+C / Shift+C        見本に寄せる / 避ける
+Q                  見本を試聴           Backspace  見本を外す・前の比較へ
+S / A              似た音 / 比較      Shift+A    拍・位置を合わせて比較
+X                  目印から試聴       Shift+X    次の目印へ
+H / Shift+H        出だし／途中・打音の切替 / 自動に戻す
+P                  波形の照合、照合中は中止、「次へ」で次の候補
+Shift＋P            波形を再照合
+1〜6 / Shift+2〜6  特徴を選択 / 組み合わせ
+D / G              重複 / 探す範囲   Backspace  前の比較に戻る
+V                  各フォルダ1音を切り替え
 F                  お気に入り         T          タップで目標BPMを設定
 M                  選択音に合わせる   0          一時的な解釈をリセット
 Y / K              別のBPM / キー候補があるときに切り替え
@@ -108,7 +313,8 @@ Ctrl+E             試聴設定で48 kHzのステレオWAVを書き出し
 F1                 このガイドを開く
 
 → はLiveのテンポとキーを保ち、Liveの再生位置にかかわらず先頭から再生します。
-検索欄の編集中はカーソルを移動します。Enter で一覧の操作に戻ります。
+検索欄の編集中は左右キーでカーソルを移動します。Enter で一覧の操作に戻ります。
+一覧で Shift+F10 を押すと、選択中のサンプルのメニューを開けます。
 ミニ表示では左上の「R」ロゴを押すとライブラリを切り替えられます。
 
 ■ 旧版からの更新とバックアップ
@@ -116,7 +322,7 @@ F1                 このガイドを開く
 Relayを終了し、同じWindowsユーザーで新しいセットアップを実行します。
 旧版のアンインストールは不要です。ZIP版は新しいフォルダに展開できます。
 どちらも %LOCALAPPDATA%\UCKM\Relay の Library.sqlite3 と Preferences.ini
-を使います。0.2.4〜0.2.8から0.2.9への更新で全件の再解析は必要ありません。
+を使います。0.2.4〜0.5.0から0.5.1への更新で全件の再解析は必要ありません。
 音声ファイルは元の場所に残します。「再解析」は意図的に測り直すときに使います。
 
 設定 →「ライブラリをバックアップ…」で保存先のフォルダを選びます。
@@ -140,6 +346,11 @@ Windowsの既定の出力を共有モードのWASAPIで使います。オーデ�
 DAWやドライバーがデバイスを占有中の場合は、共有可能な出力を選びます。
 「試聴パフォーマンス」の値は出力予定時刻までの推定です。スピーカー、
 Bluetoothなど機器側の遅れは含みません。
+先読みなしの準備で最も遅かった1回を処理開始待ち・ファイルなどの準備・
+最初のブロックに分けて確認できます。「初期バッファ」は出力1回分と
+切り替え用の予備（または短い音の終端）までの準備時間です。各項目の最大は
+別々の試聴で出ることがあります。音切れの長さを調べるには欠落フレームを
+出力レートで割ります。例えば48 kHzで480フレームなら10ミリ秒です。
 
 設定 →「ライブラリの場所を開く」で %LOCALAPPDATA%\UCKM\Relay を
 開けます。バックアップはRelayを終了してからフォルダごと行います。
@@ -148,7 +359,7 @@ Exports にはコピー用のWAVが残ります。DAWが参照しているファ
 アンインストールできます。ライブラリ、音源、Liveスクリプトは残ります。
 
 
-UCKM Relay 0.2.9   /   Windows Preview
+UCKM Relay 0.5.1   /   Windows Preview
 
 Run Setup.exe as your regular user and launch UCKM Relay from Start, or extract
 the ZIP and launch Relay.exe. Both versions share the same local library.
@@ -174,13 +385,185 @@ divider to reset all column widths in the current view.
 Open Settings → Skin (Ctrl+Shift+T) to choose from eight color schemes.
 Hover over a thumbnail or use the arrow keys to preview while listening.
 Click or press Enter to save your choice. Esc restores the previous skin.
-Select Relay Classic to return to the default.
+Graphite replaces the old default. Other saved skins carry over.
 
 Try the starter kit to generate 24 sounds locally. Select 03 Asphalt Kick.wav,
 press S, click the top result and press A to alternate between the two sounds.
 Shift+S pins a new reference. The bent arrow restores the previous reference.
 Ctrl+Shift+F compares an external file without adding it. Press S to return.
 Overall, Timbre, Attack, Tail and Rhythm rerank up to 200 matches.
+
+Use a result as an example
+
+1. Select 02 Amber Keys.wav and press S. A is the reference and B is a result.
+2. With only the 24 starter sounds, B is 18 Mist Keys.wav. Press C (+ More)
+   to keep A and use B as an example. Now 10 Echo Chords.wav comes first.
+3. Press Q to replay Mist Keys. Use A to switch between Amber Keys and the
+   new B. The status line shows how B matches A, the example and your vote.
+
+Shift+C (− Less) moves sounds like the example lower. If an example is set,
+Shift-click its name to reverse your choice. Right-click a different result
+to replace the example. Use ×, Backspace or the active choice again to clear
+it. S leaves Similar. Only this comparison changes. Files and saved analysis
+stay intact.
+
+Listen for a drum pattern
+
+Press S on 01 Alloy Break.wav, then 6. In the 24-sound starter kit the
+first result is 21 Radiant.wav. Press A to compare. Shift+2 adds or
+removes timbre. Pattern is available for recognized drum loops. It
+estimates the placement of kicks, snares, hats and other percussion.
+For dense fills or overlapping hits, try 5 for the overall rhythm.
+
+Compare loops of different lengths
+
+Press 6 to compare drum hits across one, two or four bars of 4/4.
+When the status line shows estimated bars for A and B, Shift+A
+keeps the beat within the bar. For instance, switching on beat four
+of bar two in B takes you to beat four in a one-bar A. Use A alone
+to compare from the start, or Right to replay the selected result.
+
+If the length looks wrong, press 6 again or click Pattern while it is
+active. Choose Auto, 1, 2 or 4 bars for A in this search. For example,
+four seconds at 120 BPM is two bars in 4/4. The tempo shown in the menu
+is a guide. Relay leaves saved tempo and Live alone. It skips estimated
+beat alignment if the chosen length disagrees with the current tempo.
+
+Relay assumes a downbeat at the start of each file. A pickup, an
+unusual meter or a half-time reading can throw off the estimate.
+Try 5 for Rhythm if that happens. A measured offset or matching
+passage always takes precedence over the estimated bars.
+
+Find a short loop inside a longer take
+
+Start with a loop of at least one second, or Shift-drag over one or two
+bars. Look for a different file roughly two or four times as long, up to
+32 seconds. Select 1 for Overall. A vertical mark with an underline shows
+a likely passage. X plays from there and continues beyond the underline.
+Right Arrow restarts the full file. Shift+A matches beats inside the
+passage and preserves relative progress elsewhere. Ambiguous or repeated
+phrases can rank well without showing a jump point.
+
+Compare grooves
+
+1. Choose a whole loop and press S. Try 1 for Overall or 5 for Rhythm
+   to find a similar groove played with different sounds.
+2. A vertical mark in B shows where A would start. Press X, click the
+   mark in the small B waveform or click the time button above the large
+   waveform. Right Arrow replays the current sound from the beginning.
+3. During playback, use Shift+A to switch at the corresponding beat.
+   Relay can recognize a phrase repeated twice or four times. If the
+   timing is ambiguous, it keeps your relative position instead.
+
+Relay estimates the offset from the accents of two 1–32 second loops.
+Set a target BPM to match their tempos. The marker affects playback only.
+
+Browse marked results
+
+Look at the small waveforms in the list. A vertical line marks a beat.
+A short bracket marks a matching passage. Press X to hear the current
+marker or Shift+X to play the next marked result in the current order.
+After the last marker, you return to the first one. You can also hold
+Shift and click the marker button above the large waveform. An unmarked
+result can still sound similar. Click its name to listen from the start.
+
+Try an individual drum
+
+1. Select 01 Alloy Break.wav. Shift-click the first peak on the large
+   waveform to hear one hit as A. Try 03 Asphalt Kick.wav in the results.
+2. To choose the boundaries yourself, Shift-drag in either direction
+   for at least 10 ms. Esc cancels a drag or a pending read.
+3. Press Backspace or the bent arrow to go back. S leaves the search.
+
+Overlapping instruments stay audible together. For soft hits or dense
+recordings, drag from just before the attack up to the next onset.
+Selections are temporary. The source file and library stay unchanged.
+To render just the selection, play A and use Ctrl+E. Ctrl+C copies
+the entire source file. Press B to bypass tempo and pitch adjustments.
+A filename like Drum [500-1500ms] - Relay.wav records the source range.
+
+Find another sound from a note already in progress
+
+1. Shift-drag over a clear stretch of bass or keys in the large waveform.
+   Start with 0.2–0.5 seconds. The selection becomes A.
+2. Overall estimates whether A includes the attack. The toolbar shows
+   which part carries more weight. When unsure, Relay uses both.
+3. For a fade or a masked onset, choose Starts mid-note or Includes the
+   attack from the menu. H switches between them. Relay returns to Overall
+   and auditions the first result. Press A to compare with the same range.
+   Shift+H resets to Auto. Filters and the export range stay in place.
+
+This works for hand-drawn ranges of 55–950 ms. In a narrow window, use
+Part of A in the comparison menu. The separate Timbre, Attack, Tail and
+Rhythm priorities keep their own scoring.
+
+Choose one of two overlapping hits
+
+1. Shift-click the first peak in 01 Alloy Break.wav. When you see
+   “Kick + Hi-hat”, press H. With just the starter kit in your library,
+   the first result, 09 Dry Hat.wav, plays automatically.
+2. Press A to compare with the original. Press H again to hear a kick.
+   Shift+H restores automatic ranking and keeps your filters.
+3. Use the hit menu to pick Kick, Snare, Hi-hat or Cymbal directly.
+   In a narrow window, open the comparison menu and choose “Choose a hit”.
+
+For a detected pair, H tries the other instrument first based on the
+top result. Without a pair it cycles through the four choices and Auto.
+This changes ranking only. A and its export still contain the full mix.
+Hit choices apply to Shift-clicks only. Whole files and manually drawn
+ranges keep their regular comparison controls.
+
+Check the candidate audio
+
+1. With just the starter kit, Shift-click the first peak of
+   06 Borderline.wav and choose Kick in the hit menu. The first result
+   plays, 03 Asphalt Kick.wav.
+2. When the results are ready, press P or click Check. Relay jumps to
+   14 Hollow Kick.wav, marked P1. The 03 result is marked P2.
+3. Press A to compare. You can try other hits and still see the mark
+   until you change the search.
+4. When Next appears, press P to play 03, then P to return to 14.
+   You can cycle through up to three matches. 1/3 means the first of three.
+   Shift+P checks again. Click Stop or press P or Esc to cancel.
+5. Right-click Next to choose a match by name. In a small window, open
+   the comparison menu. You can also select a numbered row directly.
+   After selecting P2, press P to hear P3 or wrap to P1 if there are two.
+
+Choose Kick to compare the low end and the attack when a hi-hat overlaps.
+A whole-file search or an automatic check keeps all instruments eligible.
+
+You can also select a file up to two seconds long, press S and then P,
+or Shift-drag a region of up to two seconds and press P.
+Relay checks the attacks of eligible sounds up to two seconds long
+among the first 96 results. If the evidence is weak, your current sound
+keeps playing. Scores and order stay the same. A close match can be a
+different take. In a narrow window, choose Check candidate audio in
+the comparison menu.
+
+Compare and narrow down
+
+• Use 1 for Overall, 2 for Timbre, 3 for Attack, 4 for Tail and 5 for
+  Rhythm. Press 2 then Shift+3 to prioritize timbre and attack together.
+  Shift-click a priority to add or remove it. Press 1 to reset.
+• Click A or B to listen. A on the keyboard switches between them.
+  Shift+A switches at the corresponding beat or relative position
+  without waiting for a Live launch. Use it to compare decays too.
+• D hides or shows copies with identical measurements and waveform
+  peaks. All original files stay on disk. G toggles between the earlier
+  search scope and your entire library.
+• V keeps the closest result from each folder in the shortlist. Try
+  it to compare packs. Press V again to restore the rest of the list.
+  This option is also available in the priorities menu.
+• Overall considers six drum sounds, including toms, cymbals, and
+  open and closed hats. For keys and synths, include some of the
+  sustained note in your selection. If another sound masks the attack,
+  Shift-drag across 0.2–0.5 seconds of the clearest sustained part.
+  Overall can match it to the middle of a longer note in your library.
+• A bracket under the waveform marks a matching section in B. Click
+  “B marker” or press X to play from there. Press A to return to the
+  reference or → to restart the current sound. The marker leaves export
+  ranges intact. It stays hidden if the position is ambiguous.
+• Use Shift+S to explore from B. Backspace recalls the previous A and B.
 
 Try 02 Amber Keys.wav at 124 BPM in C minor. It starts at 94 BPM in A minor.
 Set the preview target at the bottom right. The top row filters the list.
@@ -197,7 +580,12 @@ preview settings or collect its originals into a separate folder.
 Click or use Up and Down to audition. Space pauses or resumes. Enter restarts.
 Right replays from the start, including when following Live. Left seeks 5%
 back. Shift+Right seeks 5% forward. Escape stops playback. R chooses a random file. F toggles a favorite.
-Use Ctrl+F to search and Enter to leave the search field. Ctrl+1 toggles the
+Use Ctrl+F to search. Press Down to hear the first match, or Tab or Enter
+to return to the list silently. The × inside the field clears only its text.
+The × beside the key filter clears the text and filters in the current scope.
+Choose Recording from the All menu. Try 120-130, 120- or -130 for a BPM range.
+Hover over the waveform for the preview time. Click to listen from there.
+Shift+F10 opens the selected sample's menu. Ctrl+1 toggles the
 floating mini view. Click the R logo for the library menu. Ctrl+N creates a project.
 Ctrl+T creates a tag. Drag a row or use Ctrl+C to copy its original file.
 Ctrl+E exports a matched 48 kHz stereo WAV. Ctrl+Shift+C makes a WAV and
@@ -207,8 +595,11 @@ For Ableton Live 11 or 12, choose Live > Install Live script and select your
 active User Library. Or copy UCKM_Relay from the ZIP into Remote Scripts there.
 Restart Live. Select UCKM Relay as a control surface with both ports set to None.
 Enable Scale in Live and Follow tempo and scale in Relay. A green dot indicates
-active following. Re-enable following after manual target changes. Join Live
-position on repeat also enables repeat for compatible loops. The one-way
+active following. Raw mode also ignores Live playhead jumps. Press B to restore
+matching. Re-enable following after manual target changes. Join Live
+position on repeat also enables repeat for compatible loops. Hover over a
+compatible loop to prepare a short window around the current beat. Hovering
+does not start playback. The one-way
 connection uses localhost UDP port 47823. Audio stays in Relay. To remove the
 bridge, deselect the control surface and close Live before removing the added
 UCKM_Relay script folder.
@@ -217,6 +608,11 @@ Relay uses the Windows default output in shared WASAPI mode. After a device
 change use Settings > Reconnect default output. If another app has exclusive
 access, choose a shared device. Preview performance gives a scheduling estimate
 and excludes downstream hardware and wireless latency.
+The slowest first decode shows dispatch, setup and first block for one
+request. Initial buffer fill includes a pull and a safety margin, up to
+the end of a short clip. The maxima can come from different requests.
+Missing frames measure a separate problem during playback. For example,
+480 missing frames at 48 kHz add up to 10 ms.
 
 Quit Relay and run the new setup under the same Windows account. No need to
 uninstall. The ZIP and setup editions share Library.sqlite3 and Preferences.ini.
